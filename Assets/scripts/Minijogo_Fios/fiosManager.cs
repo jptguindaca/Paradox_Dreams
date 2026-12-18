@@ -1,20 +1,28 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class FiosManager : MonoBehaviour
 {
     public static FiosManager Instance { get; private set; }
 
     [Header("Configuração do Puzzle")]
-    public int totalWires = 4;
+    public int FiosTotais = 4;
     public LayerMask wireLayer = ~0; // Por defeito deteta todas as layers
 
     private WireConnection selectedSource;
     private int connectedCount;
 
+    public GameObject blockerToDestroy; // Objeto à frente da chave já instanciada
+    public float destroyDelay = 0.25f;  // Pequena pausa opcional para ver o último fio ligar
+    public UnityEvent Puzzle_Acabado;
+
+    public UnityEvent FiosConnectados;
+    private bool isCompleted;
+
     void Awake()
     {
-        if (Instance != null && Instance != this)
+       if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
@@ -48,6 +56,23 @@ public class FiosManager : MonoBehaviour
         }
     }
 
+    private void CheckVictory()
+    {
+       if (isCompleted) return;
+
+        if (connectedCount >= FiosTotais)
+        {
+            isCompleted = true;
+            Debug.Log("Destruir");
+
+            if (blockerToDestroy != null)
+            {
+                Destroy(blockerToDestroy, destroyDelay);
+            }
+
+            Puzzle_Acabado?.Invoke();
+        }
+    }
     public void SelectWire(WireConnection wire)
     {
         if (wire.isSource)
@@ -74,13 +99,11 @@ public class FiosManager : MonoBehaviour
             source.ConfirmConnection(target);
             connectedCount++;
             selectedSource = null;
+            FiosConnectados?.Invoke();
 
-            Debug.Log($"Ligação correta ({connectedCount}/{totalWires})");
+            Debug.Log($"Ligação correta ({connectedCount}/{FiosTotais})");
 
-            if (connectedCount >= totalWires)
-            {
-                Debug.Log("Todos os fios ligados!");
-            }
+            CheckVictory();
         }
         else
         {
