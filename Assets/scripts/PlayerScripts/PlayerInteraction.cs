@@ -166,6 +166,27 @@ public class PlayerInteraction : MonoBehaviour
 
         if (Physics.Raycast(origem.position, origem.forward, out hit, alcance, camadasInterativas))
         {
+            // --- 1. VERIFICA SE É O LABIRINTO ---
+            MazeMinigameInteractable labirinto = hit.collider.GetComponentInParent<MazeMinigameInteractable>();
+            if (labirinto != null && !labirinto.EstaConcluido)
+            {
+                if (textoAvisoInteracao != null)
+                {
+                    textoAvisoInteracao.gameObject.SetActive(true);
+                    textoAvisoInteracao.text = "Pressionar [E] para jogar labirinto";
+                }
+
+                bool interactPressionado = (interactAction != null && interactAction.action.WasPressedThisFrame()) || (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame);
+
+                if (interactPressionado)
+                {
+                    textoAvisoInteracao.gameObject.SetActive(false);
+                    labirinto.EntrarNoMinigame();
+                }
+                return;
+            }
+
+            // --- 2. VERIFICA SE É UM ITEM (o teu código original) ---
             PickupItem pickupItem = hit.collider.GetComponent<PickupItem>();
 
             if (pickupItem != null)
