@@ -205,7 +205,28 @@ public class PlayerInteraction : MonoBehaviour
                 return;
             }
 
-            // --- 2. VERIFICA SE É UM ITEM (o teu código original) ---
+            // --- VERIFICA SE É A PORTA SIMPLES ---
+            DoorInteractable porta = hit.collider.GetComponentInParent<DoorInteractable>();
+            if (porta != null && !porta.JaAbriu)
+            {
+                if (textoAvisoInteracao != null)
+                {
+                    textoAvisoInteracao.gameObject.SetActive(true);
+                    textoAvisoInteracao.text = porta.MensagemInteracao;
+                }
+
+                bool interactPressionado = (interactAction != null && interactAction.action.WasPressedThisFrame()) ||
+                                        (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame);
+
+                if (interactPressionado)
+                {
+                    if (textoAvisoInteracao != null) textoAvisoInteracao.gameObject.SetActive(false);
+                    porta.AbrirPorta();
+                }
+                return;
+            }
+
+            // VERIFICA SE É UM ITEM (o teu código original) ---
             PickupItem pickupItem = hit.collider.GetComponent<PickupItem>();
 
             if (pickupItem != null)
