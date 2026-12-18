@@ -20,13 +20,11 @@ public class _GameManager : MonoBehaviour
 
     public void OnWirePuzzleCompleted()
     {
-        hasPuzzleKey = true;
+        
+        Debug.Log("Nivel Completo");
 
-        if (keyWorldObject != null)
-        {
-            keyWorldObject.SetActive(true);
-        }
+        //aqui e onde metese  algo para trocar de cena ou apenas trocar para uma UI q queiras, tela de ganhar ou algo assim
 
-        // Aqui podes também adicionar ao InventoryManager se o teu jogo der a chave direto.
+        // Exemplo: _GameManager(ou outra cena).Instance ....;
     }
 }
