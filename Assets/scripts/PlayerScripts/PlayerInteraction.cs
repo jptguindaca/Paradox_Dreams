@@ -185,6 +185,25 @@ public class PlayerInteraction : MonoBehaviour
                 }
                 return;
             }
+                        // --- VERIFICA SE É O COFRE ---
+            SafeMinigameInteractable cofre = hit.collider.GetComponentInParent<SafeMinigameInteractable>();
+            if (cofre != null && !cofre.EstaDesbloqueado)
+            {
+                if (textoAvisoInteracao != null)    
+                {
+                    textoAvisoInteracao.gameObject.SetActive(true);
+                    textoAvisoInteracao.text = "Pressionar [E] para inserir código";
+                }
+
+                bool interactPressionado = (interactAction != null && interactAction.action.WasPressedThisFrame()) || (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame);
+
+                if (interactPressionado)
+                {
+                    textoAvisoInteracao.gameObject.SetActive(false);
+                    cofre.EntrarNoCofre();
+                }
+                return;
+            }
 
             // --- 2. VERIFICA SE É UM ITEM (o teu código original) ---
             PickupItem pickupItem = hit.collider.GetComponent<PickupItem>();
