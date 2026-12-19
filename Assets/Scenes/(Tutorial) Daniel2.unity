@@ -217,6 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b56d06e71d253664b9254bde5c301984, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_GameManager
+  mensagemVitoria: {fileID: 308587069}
   keyWorldObject: {fileID: 0}
   hasPuzzleKey: 0
 --- !u!4 &153159291

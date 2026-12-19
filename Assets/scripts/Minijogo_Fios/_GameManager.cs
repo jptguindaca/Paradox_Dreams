@@ -1,8 +1,12 @@
+using TMPro;
 using UnityEngine;
 
 public class _GameManager : MonoBehaviour
 {
     public static _GameManager Instance { get; private set; }
+
+    [Header("UI")]
+    [SerializeField] private TMP_Text mensagemVitoria;
 
     [Header("Chave do Puzzle")]
     public GameObject keyWorldObject; // Ex.: chave que aparece/ativa na sala
@@ -20,11 +24,15 @@ public class _GameManager : MonoBehaviour
 
     public void OnWirePuzzleCompleted()
     {
-        
         Debug.Log("Nivel Completo");
 
-        //aqui e onde metese  algo para trocar de cena ou apenas trocar para uma UI q queiras, tela de ganhar ou algo assim
+        if (mensagemVitoria == null)
+        {
+            Debug.LogError("A mensagem de vitória não está associada no Inspector.", this);
+            return;
+        }
 
-        // Exemplo: _GameManager(ou outra cena).Instance ....;
+        mensagemVitoria.text = "Vitoria";
+        mensagemVitoria.gameObject.SetActive(true);
     }
 }

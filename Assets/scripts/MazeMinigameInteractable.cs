@@ -25,6 +25,8 @@ public class MazeMinigameInteractable : MonoBehaviour
     [SerializeField] private GameObject uiComandos;
     [SerializeField] private GameObject crosshairUI;
 
+    [SerializeField] private GameObject objetoAposConclusao;
+
     private bool aJogarMinigame = false;
     private bool emTransicao = false;
 
@@ -45,6 +47,7 @@ public class MazeMinigameInteractable : MonoBehaviour
         if (crosshairUI != null) crosshairUI.SetActive(true);
         if (uiComandos != null) uiComandos.SetActive(false);
         if (uiAvisoSair != null) uiAvisoSair.SetActive(false);
+        if (objetoAposConclusao != null) objetoAposConclusao.SetActive(false);
     }
 
     private void Update()
@@ -74,7 +77,9 @@ public class MazeMinigameInteractable : MonoBehaviour
     {
         if (minigameConcluido) return;
         minigameConcluido = true;
+        if (objetoAposConclusao != null) objetoAposConclusao.SetActive(true);
         SairDoMinigame();
+
     }
 
     private IEnumerator RotinaEntrar()

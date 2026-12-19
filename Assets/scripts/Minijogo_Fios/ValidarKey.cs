@@ -36,9 +36,9 @@ public class ValidarKey : MonoBehaviour
 
     public void VerificarWin()
     {
-        if (contadorChave == 2)
+        if (contadorChave == 3)
         {
-            _GameManager.Instance.OnWirePuzzleCompleted();//vem a esta script meter o qie acontece, ou apenas substitui diretamente ai;
+            _GameManager.Instance.OnWirePuzzleCompleted();
         }
     }
 
