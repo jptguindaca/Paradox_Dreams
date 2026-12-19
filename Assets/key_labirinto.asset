@@ -15,4 +15,4 @@ MonoBehaviour:
   displayName: key_castle
   icon: {fileID: 2943879740535243655, guid: 52548ad0088756d4695526042a942d26, type: 3}
   maxStackSize: 1
-  equipmentPrefab: {fileID: 919132149155446097, guid: 888613b939942a54895051d50a121940, type: 3}
+  equipmentPrefab: {fileID: 5566412659485840735, guid: b2ff6c94c8319434fab55e26f7a6ad0f, type: 3}
