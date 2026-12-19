@@ -166,7 +166,7 @@ public class PlayerInteraction : MonoBehaviour
 
         if (Physics.Raycast(origem.position, origem.forward, out hit, alcance, camadasInterativas))
         {
-            // --- 1. VERIFICA SE É O LABIRINTO ---
+            
             MazeMinigameInteractable labirinto = hit.collider.GetComponentInParent<MazeMinigameInteractable>();
             if (labirinto != null && !labirinto.EstaConcluido)
             {
@@ -185,7 +185,7 @@ public class PlayerInteraction : MonoBehaviour
                 }
                 return;
             }
-                        // --- VERIFICA SE É O COFRE ---
+                        
             SafeMinigameInteractable cofre = hit.collider.GetComponentInParent<SafeMinigameInteractable>();
             if (cofre != null && !cofre.EstaDesbloqueado)
             {
@@ -205,7 +205,7 @@ public class PlayerInteraction : MonoBehaviour
                 return;
             }
 
-            // --- VERIFICA SE É A PORTA SIMPLES ---
+            
             DoorInteractable porta = hit.collider.GetComponentInParent<DoorInteractable>();
             if (porta != null && !porta.JaAbriu)
             {
@@ -226,7 +226,7 @@ public class PlayerInteraction : MonoBehaviour
                 return;
             }
 
-            // VERIFICA SE É UM ITEM (o teu código original) ---
+            
             PickupItem pickupItem = hit.collider.GetComponent<PickupItem>();
 
             if (pickupItem != null)

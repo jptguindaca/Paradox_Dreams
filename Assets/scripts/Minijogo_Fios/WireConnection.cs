@@ -8,7 +8,7 @@ public class WireConnection : MonoBehaviour
     public bool isSource;
 
     [Header("Visual da Linha")]
-    public Material lineMaterial; // Ex.: material com Sprites/Default ou Unlit compatível com URP
+    public Material lineMaterial; 
 
     private LineRenderer lineRenderer;
     private Collider wireCollider;
@@ -79,11 +79,11 @@ public class WireConnection : MonoBehaviour
 
         Color c = GetUnityColor();
 
-        // 1. Cor nas pontas do LineRenderer
+        
         lineRenderer.startColor = c;
         lineRenderer.endColor = c;
 
-        // 2. Garante cor também em shaders URP que usem _BaseColor / _Color via PropertyBlock
+        
         if (propBlock == null)
             propBlock = new MaterialPropertyBlock();
 

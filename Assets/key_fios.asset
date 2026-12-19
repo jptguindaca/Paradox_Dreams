@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: key_fios
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: key_fios
-  icon: {fileID: 21300000, guid: aaad0b2ad382144fd92600f28bb5e859, type: 3}
+  icon: {fileID: 2943879740535243655, guid: 52548ad0088756d4695526042a942d26, type: 3}
   maxStackSize: 1
   equipmentPrefab: {fileID: 28838593514018658, guid: 0471a957ef758f34a8e4ea57704434cd, type: 3}

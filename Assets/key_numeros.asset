@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51b7c8c08da273b49b03a3d41cb574e3, type: 3}
-  m_Name: key_castle
+  m_Name: key_numeros
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  displayName: key_castle
-  icon: {fileID: 21300000, guid: a0230664a4ebc4b2ca066ae6844c820a, type: 3}
+  displayName: key
+  icon: {fileID: 2943879740535243655, guid: 52548ad0088756d4695526042a942d26, type: 3}
   maxStackSize: 1
-  equipmentPrefab: {fileID: 919132149155446097, guid: 888613b939942a54895051d50a121940, type: 3}
+  equipmentPrefab: {fileID: 28838593514018658, guid: 0f2757617103f644691da7fb550e89f5, type: 3}

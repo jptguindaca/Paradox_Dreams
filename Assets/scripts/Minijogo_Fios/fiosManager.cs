@@ -8,13 +8,13 @@ public class FiosManager : MonoBehaviour
 
     [Header("Configuração do Puzzle")]
     public int FiosTotais = 4;
-    public LayerMask wireLayer = ~0; // Por defeito deteta todas as layers
+    public LayerMask wireLayer = ~0; 
 
     private WireConnection selectedSource;
     private int connectedCount;
 
-    public GameObject blockerToDestroy; // Objeto à frente da chave já instanciada
-    public float destroyDelay = 0.25f;  // Pequena pausa opcional para ver o último fio ligar
+    public GameObject blockerToDestroy; 
+    public float destroyDelay = 0.25f;  
     public UnityEvent Puzzle_Acabado;
 
     public UnityEvent FiosConnectados;
@@ -36,7 +36,7 @@ public class FiosManager : MonoBehaviour
 
         Vector2 mousePos = Mouse.current.position.ReadValue();
 
-        // 1. Detetar clique esquerdo do rato
+        
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Ray ray = Camera.main.ScreenPointToRay(mousePos);
@@ -49,7 +49,7 @@ public class FiosManager : MonoBehaviour
             }
         }
 
-        // 2. Atualizar a linha temporária enquanto há um fio selecionado
+        
         if (selectedSource != null)
         {
             selectedSource.UpdateTempLine(mousePos);
@@ -77,7 +77,7 @@ public class FiosManager : MonoBehaviour
     {
         if (wire.isSource)
         {
-            // Se já havia outro fio selecionado, cancela a linha anterior
+            
             if (selectedSource != null && selectedSource != wire)
             {
                 selectedSource.CancelConnection();

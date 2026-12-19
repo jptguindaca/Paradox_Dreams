@@ -18,9 +18,7 @@ public class MazeMinigameInteractable : MonoBehaviour
     [SerializeField] private BallController ballController;
 
     [Header("Interface (UI)")]
-    [Tooltip("Arrasta o painel/GameObject da hotbar ou do inventário que queres esconder.")]
     [SerializeField] private GameObject uiInventario;
-    [Tooltip("Arrasta o texto/painel com a indicação [ESC] para sair.")]
     [SerializeField] private GameObject uiAvisoSair;
     [SerializeField] private GameObject uiComandos;
     [SerializeField] private GameObject crosshairUI;
@@ -42,7 +40,7 @@ public class MazeMinigameInteractable : MonoBehaviour
         if (mainCamera == null) mainCamera = Camera.main;
         if (ballController != null) ballController.enabled = false;
 
-        // Garante o estado inicial correto da UI
+        
         if (uiInventario != null) uiInventario.SetActive(true);
         if (crosshairUI != null) crosshairUI.SetActive(true);
         if (uiComandos != null) uiComandos.SetActive(false);
@@ -86,7 +84,7 @@ public class MazeMinigameInteractable : MonoBehaviour
     {
         emTransicao = true;
 
-        // Esconde o inventário assim que começa a transição
+        
         if (uiInventario != null) uiInventario.SetActive(false);
 
         parentOriginalCamara = mainCamera.transform.parent;
@@ -115,7 +113,7 @@ public class MazeMinigameInteractable : MonoBehaviour
 
         if (ballController != null) ballController.enabled = true;
 
-        // Mostra o aviso de como sair quando a câmara chega ao labirinto
+        
         if (uiAvisoSair != null) uiAvisoSair.SetActive(true);
         if (uiComandos != null) uiComandos.SetActive(true);
         if (crosshairUI != null) crosshairUI.SetActive(false);
@@ -131,7 +129,7 @@ public class MazeMinigameInteractable : MonoBehaviour
 
         if (ballController != null) ballController.enabled = false;
 
-        // Esconde o aviso de sair
+        
         if (uiAvisoSair != null) uiAvisoSair.SetActive(false);
 
         Vector3 posInicioWorld = mainCamera.transform.position;
@@ -160,7 +158,7 @@ public class MazeMinigameInteractable : MonoBehaviour
         if (mouseLook != null) mouseLook.enabled = true;
         if (playerInteraction != null) playerInteraction.enabled = true;
 
-        // Volta a mostrar o inventário quando regressas ao Player
+        
         if (uiInventario != null) uiInventario.SetActive(true);
         if (uiComandos != null) uiComandos.SetActive(false);
         if (crosshairUI != null) crosshairUI.SetActive(true);

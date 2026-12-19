@@ -48,7 +48,7 @@ namespace NavKeypad
             if (panelMesh != null) panelMesh.material.SetVector("_EmissionColor", screenNormalColor * screenIntensity);
         }
 
-        // Chamado pelo SafeMinigameInteractable para definir o código
+        
         public void SetCombo(int novoCodigo, int limiteDigitos = 4)
         {
             keypadCombo = novoCodigo;

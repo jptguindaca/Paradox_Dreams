@@ -9,7 +9,7 @@ public class _GameManager : MonoBehaviour
     [SerializeField] private TMP_Text mensagemVitoria;
 
     [Header("Chave do Puzzle")]
-    public GameObject keyWorldObject; // Ex.: chave que aparece/ativa na sala
+    public GameObject keyWorldObject; 
     public bool hasPuzzleKey;
 
     void Awake()
